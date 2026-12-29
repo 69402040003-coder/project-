@@ -8,8 +8,13 @@
 }
 
 :root {
+  /* ตัวแปรหลักตามใบงานหน่วยที่ 5 */
+  --brand: #6b4226;
+  --gap: 1rem;
+  --radius: 0.75rem;
+
   /* ธีมสีโทนน้ำตาล-เขียวธรรมชาติ เข้ากับงานจักสาน (ผ่านเกณฑ์ Contrast >= 4.5:1) */
-  --color-primary: #6b4226;       /* น้ำตาลเข้ม (Contrast กับขาว = 8.85:1) */
+  --color-primary: var(--brand);    /* น้ำตาลเข้ม (Contrast กับขาว = 8.85:1) */
   --color-primary-dark: #4a2c18;  /* น้ำตาลเข้มสำหรับ hover */
   --color-accent: #1e5631;        /* เขียวใบตองเข้ม (Contrast กับขาว = 8.43:1) */
   --color-bg: #fcfaf7;            /* พื้นหลังครีมอ่อนสบายตา */
@@ -17,13 +22,16 @@
   --color-text: #222222;          /* ข้อความหลัก (Contrast กับพื้นหลัง = 15.2:1) */
   --color-text-muted: #555555;    /* ข้อความรอง (Contrast กับขาว = 7.46:1) */
   --color-border: #e2d9ce;        /* สีเส้นขอบ */
-  --gap: 1rem;                    /* ระยะห่างมาตรฐาน (16px) */
+}
+
+html {
+  font-size: 100%;
 }
 
 body {
   margin: 0;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.6;
   color: var(--color-text);
   background-color: var(--color-bg);
@@ -36,22 +44,20 @@ img {
   display: block;
 }
 
-/* คอนเทนเนอร์จำกัดความกว้างสูงสุดไม่เกิน 1200px */
+/* คอนเทนเนอร์ตามใบงานหน่วยที่ 5 (เว้นขอบข้างละ 1rem และสูงสุด 70rem = 1120px) */
 .container {
-  width: 100%;
-  max-width: 1200px;
+  width: min(100% - 2rem, 70rem);
   margin-inline: auto;
-  padding-inline: 1rem;
 }
 
 /* ==========================================================================
-   2. ปุ่มและลิงก์ (Buttons & Touch Targets >= 44px)
+   2. ปุ่มและลิงก์ (Buttons & Touch Targets >= 44px / 2.75rem)
    ========================================================================== */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
+  min-height: 2.75rem;
   padding: 0.625rem 1.25rem;
   font-size: 1rem;
   font-weight: 600;
@@ -108,8 +114,8 @@ img {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px; /* ความสูงขั้นต่ำ 44px ตามเกณฑ์ */
-  padding: 0.5rem 0.875rem;
+  min-height: 2.75rem; /* ความสูงขั้นต่ำ 44px ตามเกณฑ์ */
+  padding: 0 0.75rem;
   color: #ffffff;
   text-decoration: none;
   border-radius: 6px;
@@ -122,7 +128,7 @@ img {
 }
 
 /* ==========================================================================
-   4. ส่วน Hero / แนะนำธุรกิจ (Hero Section - Flexbox)
+   4. ส่วน Hero / แนะนำธุรกิจ (Hero Section - Flexbox + Picture)
    ========================================================================== */
 .hero {
   display: flex;
@@ -140,7 +146,7 @@ img {
 
 .hero-content h2 {
   margin: 0;
-  font-size: 1.75rem;
+  font-size: clamp(1.5rem, 1rem + 2.5vw, 2.5rem);
   line-height: 1.3;
   color: var(--color-primary-dark);
 }
@@ -150,15 +156,16 @@ img {
   color: var(--color-text-muted);
 }
 
+.hero-pic img,
 .hero-media img {
   width: 100%;
-  border-radius: 12px;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1; /* มือถือ: สี่เหลี่ยมจัตุรัส */
   object-fit: cover;
+  border-radius: var(--radius);
 }
 
 /* ==========================================================================
-   5. รายการสินค้าและการ์ด (Products & Cards - Flexbox)
+   5. รายการสินค้าและการ์ด (Products & Cards - CSS Grid)
    ========================================================================== */
 .products {
   padding-block: 1.5rem;
@@ -166,22 +173,21 @@ img {
 
 .products h2 {
   margin: 0 0 1.25rem;
-  font-size: 1.5rem;
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
   color: var(--color-primary-dark);
 }
 
 .card-grid {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* มือถือ: 2 คอลัมน์เท่ากัน */
   gap: var(--gap);
 }
 
 .product-card {
-  /* มือถือ: 1 ใบต่อแถว (หรือปรับเป็น calc(50% - var(--gap) / 2) หากต้องการ 2 ใบ) */
-  flex: 0 0 100%;
+  min-width: 0;
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: var(--radius);
   padding: 1rem;
   display: flex;
   flex-direction: column;
@@ -192,46 +198,76 @@ img {
   width: 100%;
   aspect-ratio: 4 / 3; /* บังคับสัดส่วนรูปให้เท่ากันทุกการ์ด */
   object-fit: cover;
-  border-radius: 8px;
+  border-radius: 0.5rem;
 }
 
 .product-card h3 {
   margin: 0.25rem 0 0;
-  font-size: 1.15rem;
+  font-size: 1.125rem;
 }
 
 .product-card p {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
   color: var(--color-text-muted);
 }
 
 .product-card .price {
   margin-top: auto; /* ดันราคาไปชิดด้านล่างของการ์ดให้เสมอกัน */
   padding-top: 0.5rem;
-  font-size: 1.15rem;
+  font-size: 1.125rem;
   font-weight: 700;
   color: var(--color-accent);
 }
 
 /* ==========================================================================
-   6. ส่วนโปรโมชัน (Promo Aside)
+   6. ส่วนข้อมูลธุรกิจ (Business Info - grid-template-areas)
    ========================================================================== */
-.promo {
+.info-layout {
+  display: grid;
+  gap: var(--gap);
   margin-block: 1.5rem;
+  grid-template-areas:
+    "about"
+    "promo"
+    "contact";
+}
+
+.area-about {
+  grid-area: about;
+}
+
+.area-promo {
+  grid-area: promo;
+}
+
+.area-contact {
+  grid-area: contact;
+}
+
+.info-box {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+
+.promo {
   padding: 1.25rem;
   background-color: #f3ece2;
   border-left: 5px solid var(--color-accent);
-  border-radius: 8px;
+  border-radius: 0.5rem;
 }
 
-.promo h2 {
+.promo h2,
+.info-box h2 {
   margin: 0 0 0.25rem;
   font-size: 1.25rem;
   color: var(--color-accent);
 }
 
-.promo p {
+.promo p,
+.info-box p {
   margin: 0;
 }
 
@@ -243,12 +279,12 @@ img {
 }
 
 .order-form {
-  max-width: 600px;
+  max-width: 37.5rem;
   margin-inline: auto;
   background-color: var(--color-surface);
   padding: 1.5rem;
   border: 1px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: var(--radius);
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -266,7 +302,7 @@ img {
 .order-form select,
 .order-form textarea {
   width: 100%;
-  min-height: 44px;
+  min-height: 2.75rem;
   padding: 0.5rem 0.75rem;
   font-family: inherit;
   font-size: 1rem;
@@ -277,7 +313,7 @@ img {
 
 .order-form fieldset {
   border: 1px solid var(--color-border);
-  border-radius: 8px;
+  border-radius: 0.5rem;
   padding: 0.75rem 1rem;
   display: flex;
   flex-direction: column;
@@ -289,7 +325,7 @@ img {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  min-height: 36px;
+  min-height: 2.25rem;
   cursor: pointer;
 }
 
@@ -322,7 +358,7 @@ img {
 .footer-address a {
   display: inline-flex;
   align-items: center;
-  min-height: 44px; /* ให้ลิงก์โทรและแผนที่กดง่ายบนมือถือ */
+  min-height: 2.75rem; /* ให้ลิงก์โทรและแผนที่กดง่ายบนมือถือ */
   color: #fde68a;     /* สีเหลืองนวล Contrast กับพื้นน้ำตาลเข้ม = 9.1:1 */
   text-decoration: underline;
 }
@@ -335,7 +371,14 @@ img {
    9. Media Queries (Breakpoints เรียงจากเล็กไปใหญ่ ตามหลัก Mobile-first)
    ========================================================================== */
 
-/* Breakpoint 1: แท็บเล็ต (640px ขึ้นไป) */
+/* Breakpoint 1: แท็บเล็ต/จอขนาดกลาง (600px ขึ้นไป) */
+@media (min-width: 600px) {
+  .card-grid {
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  }
+}
+
+/* Breakpoint 2: แท็บเล็ตแนวนอน (640px ขึ้นไป) */
 @media (min-width: 640px) {
   /* ส่วนหัว: ชื่อร้านอยู่ซ้าย เมนูอยู่ขวา */
   .header-inner {
@@ -347,11 +390,6 @@ img {
     text-align: left;
   }
 
-  /* การ์ดสินค้า: 3 ใบต่อแถว (ลบช่องว่าง 2 ช่องออกแล้วหาร 3) */
-  .product-card {
-    flex: 0 0 calc((100% - (2 * var(--gap))) / 3);
-  }
-
   /* ส่วนท้าย: ที่อยู่ซ้าย ลิขสิทธิ์ขวา */
   .footer-inner {
     flex-direction: row;
@@ -360,7 +398,22 @@ img {
   }
 }
 
-/* Breakpoint 2: คอมพิวเตอร์ (960px ขึ้นไป) */
+/* Breakpoint 3: แท็บเล็ตใหญ่/เดสก์ท็อป (768px ขึ้นไป) */
+@media (min-width: 768px) {
+  .hero-pic img,
+  .hero-media img {
+    aspect-ratio: 8 / 3;
+  }
+
+  .info-layout {
+    grid-template-columns: 2fr 1fr;
+    grid-template-areas:
+      "about promo"
+      "about contact";
+  }
+}
+
+/* Breakpoint 4: คอมพิวเตอร์ (960px ขึ้นไป) */
 @media (min-width: 960px) {
   /* Hero: ข้อความอยู่ซ้าย รูปอยู่ขวา ข้างกัน */
   .hero {
@@ -374,13 +427,6 @@ img {
   .hero-media {
     flex: 1;
   }
-
-  .hero-content h2 {
-    font-size: 2.25rem;
-  }
-
-  /* การ์ดสินค้า: 4 ใบต่อแถว (ลบช่องว่าง 3 ช่องออกแล้วหาร 4) */
-  .product-card {
-    flex: 0 0 calc((100% - (3 * var(--gap))) / 4);
-  }
 }
+
+/* ---------- ใบงานหน่วยที่ 5: Grid ---------- */

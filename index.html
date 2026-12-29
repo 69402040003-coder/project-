@@ -30,7 +30,10 @@
         <a class="btn btn-primary" href="#products">เลือกกระเป๋าสานที่เหมาะกับสไตล์ของคุณ</a>
       </div>
       <div class="hero-media">
-        <img src="images/bag1.jpg" alt="กระเป๋าสานงานฝีมือชุมชนท่าแจง" width="400" height="300">
+        <picture class="hero-pic">
+          <source media="(min-width: 768px)" srcset="images/hero-wide.jpg" width="1600" height="600">
+          <img src="images/hero-mobile.jpg" width="800" height="800" alt="กระเป๋าสานงานฝีมือชุมชนท่าแจง">
+        </picture>
       </div>
     </section>
 
@@ -39,28 +42,40 @@
 
       <div class="card-grid">
         <article class="product-card">
-          <img src="images/bag1.jpg" alt="กระเป๋าสานทรงถือ" width="400" height="300">
+          <img src="images/bag1-400.jpg"
+               srcset="images/bag1-400.jpg 400w, images/bag1-800.jpg 800w"
+               sizes="(min-width: 1152px) 13rem, (min-width: 600px) 30vw, calc(50vw - 1.5rem)"
+               width="400" height="300" alt="กระเป๋าสานทรงถือ">
           <h3>กระเป๋าสานทรงถือ</h3>
           <p>กระเป๋าสานดีไซน์สวยเหมาะสำหรับใช้ในชีวิตประจำวัน</p>
           <p class="price"><data value="359">359 บาท</data></p>
         </article>
 
         <article class="product-card">
-          <img src="images/bag2.jpg" alt="กระเป๋าสานแฟชั่น" width="400" height="300">
+          <img src="images/bag2-400.jpg"
+               srcset="images/bag2-400.jpg 400w, images/bag2-800.jpg 800w"
+               sizes="(min-width: 1152px) 13rem, (min-width: 600px) 30vw, calc(50vw - 1.5rem)"
+               width="400" height="300" alt="กระเป๋าสานแฟชั่น">
           <h3>กระเป๋าสานแฟชั่น</h3>
           <p>กระเป๋าสานลวดลายเป็นเอกลักษณ์เหมาะสำหรับวันพักผ่อนและท่องเที่ยว</p>
           <p class="price"><data value="490">490 บาท</data></p>
         </article>
 
         <article class="product-card">
-          <img src="images/bag3.jpg" alt="กระเป๋าสานอเนกประสงค์" width="400" height="300">
+          <img src="images/bag3-400.jpg"
+               srcset="images/bag3-400.jpg 400w, images/bag3-800.jpg 800w"
+               sizes="(min-width: 1152px) 13rem, (min-width: 600px) 30vw, calc(50vw - 1.5rem)"
+               width="400" height="300" alt="กระเป๋าสานอเนกประสงค์">
           <h3>กระเป๋าสานอเนกประสงค์</h3>
           <p>กระเป๋าสานสำหรับใส่ของใช้ดีไซน์เรียบง่ายและใช้งานสะดวก</p>
           <p class="price"><data value="390">390 บาท</data></p>
         </article>
 
         <article class="product-card">
-          <img src="images/bag4.jpg" alt="กระเป๋าสานใส่เหรียญ" width="400" height="300">
+          <img src="images/bag4-400.jpg"
+               srcset="images/bag4-400.jpg 400w, images/bag4-800.jpg 800w"
+               sizes="(min-width: 1152px) 13rem, (min-width: 600px) 30vw, calc(50vw - 1.5rem)"
+               width="400" height="300" alt="กระเป๋าสานใส่เหรียญ">
           <h3>กระเป๋าสานใส่เหรียญ</h3>
           <p>กระเป๋าสานสำหรับใส่เหรียญดีไซน์เรียบง่ายสะดวกในการพกพา</p>
           <p class="price"><data value="159">159 บาท</data></p>
@@ -68,19 +83,30 @@
       </div>
     </section>
 
-    <aside class="promo container" aria-labelledby="promo-title">
-      <h2 id="promo-title">โปรโมชัน</h2>
-      <p>สั่งซื้อครบ 500 บาท <strong>ส่งฟรี</strong></p>
-    </aside>
+    <section class="container info-layout" aria-label="ข้อมูลธุรกิจ">
+      <article class="info-box area-about">
+        <h2>เกี่ยวกับร้าน</h2>
+        <p>รวมงานจักสานและกระเป๋าสานทำมือจากชุมชนบ้านท่าแจง จังหวัดกาญจนบุรี คัดสรรฝีมือประณีต แข็งแรง ใช้งานได้จริง</p>
+      </article>
+
+      <aside class="promo area-promo" aria-labelledby="promo-title">
+        <h2 id="promo-title">โปรโมชัน</h2>
+        <p>สั่งซื้อครบ 500 บาท <strong>ส่งฟรี</strong></p>
+      </aside>
+
+      <section id="contact" class="info-box area-contact" aria-label="ติดต่อเรา">
+        <h2>ติดต่อเรา</h2>
+        <address class="footer-address">
+          ชุมชนบ้านท่าแจง หมู่ที่ 6 ตำบลหนองกุ่ม อำเภอบ่อพลอย จังหวัดกาญจนบุรี<br>
+          โทร <a href="tel:0977899999">097-789-9999</a><br>
+          <a href="https://maps.google.com/?q=14.200063,99.445484">ดูแผนที่ร้าน</a>
+        </address>
+      </section>
+    </section>
   </main>
 
-  <footer id="contact" class="site-footer">
+  <footer class="site-footer">
     <div class="container footer-inner">
-      <address class="footer-address">
-        ชุมชนบ้านท่าแจง หมู่ที่ 6 ตำบลหนองกุ่ม อำเภอบ่อพลอย จังหวัดกาญจนบุรี<br>
-        โทร <a href="tel:0977899999">097-789-9999</a><br>
-        <a href="https://maps.google.com/?q=14.200063,99.445484">ดูแผนที่ร้าน</a>
-      </address>
       <p><small>&copy; 2569 ร้านขายกระเป๋าสานชุมชนท่าแจง</small></p>
     </div>
   </footer>
